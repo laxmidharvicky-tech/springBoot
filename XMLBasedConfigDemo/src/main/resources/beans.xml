@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<beans xmlns="http://www.springframework.org/schema/beans"
+       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+       xsi:schemaLocation="
+        http://www.springframework.org/schema/beans http://www.springframework.org/schema/beans/spring-beans.xsd">
+
+<!--    <bean id="paymentService" class="org.example.Payment.PaymentService">-->
+<!--        <constructor-arg index="0" value="UPI"/>-->
+<!--        <constructor-arg index="1" value="3"/>-->
+<!--    </bean>-->
+
+<!--    <bean id = "orderService" class="org.example.OrderService">-->
+<!--      <property name="paymentService" ref="paymentService"/>-->
+<!--    </bean>-->
+
+<!--    <bean id = "orderService" class="org.example.OrderService">-->
+<!--        <constructor-arg ref="paymentService"/>-->
+<!--</bean>-->
+
+<!--<bean id="upiPaymentService" class="org.example.Payment.UPIPaymentService"/>-->
+<!--    <bean id="cardPaymentService " class="org.example.Payment.CardPaymentService"/>-->
+<!--<bean id="orderService" class="org.example.OrderService">-->
+<!--    <constructor-arg ref="upiPaymentService"/>-->
+<!--</bean>-->
+<!--    <bean id="userService" class="org.example.UserService">-->
+<!--        <constructor-arg name="usernames">-->
+<!--            <list>-->
+<!--                <value>Aditya</value>-->
+<!--                <value>Vicky</value>-->
+<!--            </list>-->
+<!--        </constructor-arg>-->
+<!--    </bean>-->
+
+    <bean id="userService"
+          class="org.example.UserService"
+          init-method="init"
+          destroy-method="destroy"/>
+</beans>
