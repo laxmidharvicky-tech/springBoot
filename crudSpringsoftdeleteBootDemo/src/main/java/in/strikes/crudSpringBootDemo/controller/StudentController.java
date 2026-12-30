@@ -1,12 +1,16 @@
 package in.strikes.crudSpringBootDemo.controller;
 
+import in.strikes.crudSpringBootDemo.dto.CreateStudentRequestDTO;
+import in.strikes.crudSpringBootDemo.dto.CreateStudentResponseDTO;
+import in.strikes.crudSpringBootDemo.dto.UpdateStudentRequestDTO;
+import in.strikes.crudSpringBootDemo.dto.UpdateStudentResponseDTO;
 import in.strikes.crudSpringBootDemo.entity.Student;
 import in.strikes.crudSpringBootDemo.service.StudentService;
+import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
-import java.sql.Struct;
 import java.util.List;
 
 @RestController
@@ -20,9 +24,9 @@ public class StudentController {
     }
 
     @PostMapping("/create")
-    public ResponseEntity<Student> createStudent(@RequestBody Student student) {
+    public ResponseEntity<CreateStudentResponseDTO> createStudent(@RequestBody CreateStudentRequestDTO studentRequestDTOt) {
 
-        Student createdStudent = studentService.createStudent(student);
+        CreateStudentResponseDTO createdStudent = studentService.createStudent(studentRequestDTOt);
 
         return ResponseEntity
                 .status(HttpStatus.CREATED)
@@ -50,9 +54,9 @@ public class StudentController {
     }
 
     @PutMapping("/update")
-    public ResponseEntity<Student> updateStudent(@RequestParam Long id,
-                                                 @RequestBody Student studentReq) {
-        Student studentResp = studentService.updateStudent(id, studentReq);
+    public ResponseEntity<UpdateStudentResponseDTO> updateStudent(@RequestParam Long id,
+                                                @Valid @RequestBody UpdateStudentRequestDTO studentReq) {
+        UpdateStudentResponseDTO studentResp = studentService.updateStudent(id, studentReq);
 
         if(studentResp == null) {
             return ResponseEntity.notFound().build();
